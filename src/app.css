@@ -1,0 +1,71 @@
+/* Global styles and theme colors shared by every component. */
+:root {
+  --bg: #16171a;
+  --surface: #1f2125;
+  --surface-2: #2a2d32;
+  --border: #3a3e45;
+  --border-strong: #565b64;
+  --text: #e8e9eb;
+  --text-muted: #9aa0a8;
+  --accent: #4fb3ff;
+  --danger: #ff6b6b;
+  /* Marker colors as RGB channels, used as rgb(var(--segment-rgb) / alpha). */
+  --segment-rgb: 255 214 64;
+  --run-rgb: 255 72 72;
+
+  font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text);
+  background-color: var(--bg);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  border-color: var(--accent);
+}
