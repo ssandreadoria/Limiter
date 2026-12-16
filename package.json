@@ -1,6 +1,6 @@
 {
   "name": "limiter",
-  "version": "1.0.2",
+  "version": "1.0.0",
   "description": "Segment timer for competitive gaming videos (RTA / load-removed time)",
   "type": "module",
   "imports": {

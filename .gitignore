@@ -9,12 +9,7 @@ node_modules
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
-# Local-only files (kept out of the remote)
-/releases/
-/Releases/
-/devlogs/
-/CLAUDE.md
-/.claude/
+# Keys and credentials
 *.pem
 *.key
 *.pfx

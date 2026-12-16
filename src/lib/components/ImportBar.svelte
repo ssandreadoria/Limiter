@@ -40,7 +40,7 @@
   <form class="link-form" onsubmit={submitLink}>
     <input
       type="text"
-      placeholder="Paste a YouTube or Twitch video link..."
+      placeholder="Paste a YouTube video link..."
       bind:value={url}
       oninput={() => (hint = "")}
       class:invalid={hint !== ""}

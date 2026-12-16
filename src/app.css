@@ -12,6 +12,8 @@
   /* Marker colors as RGB channels, used as rgb(var(--segment-rgb) / alpha). */
   --segment-rgb: 255 214 64;
   --run-rgb: 255 72 72;
+  /* Final result (Load Removed Time). Only used in the side panel, never on the timeline. */
+  --lrt-rgb: 230 60 230;
 
   font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 15px;

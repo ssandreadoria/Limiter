@@ -175,7 +175,7 @@
       <span class="field-label">Start</span>
       <input
         type="text"
-        placeholder={unit === "time" ? "HH:MM:SS;mmm" : "Frame"}
+        placeholder={unit === "time" ? "hh:mm:ss.mmm" : "Frame"}
         bind:value={runStartText}
         oninput={() => (runInvalid = false)}
         class:invalid={runInvalid}
@@ -199,7 +199,7 @@
       <span class="field-label">End</span>
       <input
         type="text"
-        placeholder={unit === "time" ? "HH:MM:SS;mmm" : "Frame"}
+        placeholder={unit === "time" ? "hh:mm:ss.mmm" : "Frame"}
         bind:value={runEndText}
         oninput={() => (runInvalid = false)}
         class:invalid={runInvalid}
@@ -260,7 +260,7 @@
     <div class="row">
       <input
         type="text"
-        placeholder={unit === "time" ? "Start HH:MM:SS;mmm" : "Start frame"}
+        placeholder={unit === "time" ? "Start hh:mm:ss.mmm" : "Start frame"}
         bind:value={addStart}
         oninput={() => (addInvalid = false)}
         class:invalid={addInvalid}
@@ -272,7 +272,7 @@
       />
       <input
         type="text"
-        placeholder={unit === "time" ? "End HH:MM:SS;mmm" : "End frame"}
+        placeholder={unit === "time" ? "End hh:mm:ss.mmm" : "End frame"}
         bind:value={addEnd}
         oninput={() => (addInvalid = false)}
         class:invalid={addInvalid}
@@ -350,8 +350,8 @@
         <span>{formatTime(result.discounted)} <span class="muted">({framesIn(result.discounted)} f)</span></span>
       </div>
       <div class="total final">
-        <span class="label">LRT</span>
-        <span class="total-time">{formatTime(result.final)}</span>
+        <span class="label"><span class="swatch lrt"></span> Load Removed Time</span>
+        <span class="total-time lrt">{formatTime(result.final)}</span>
       </div>
       <div class="muted right">{framesIn(result.final)} frames</div>
     {:else}
@@ -421,6 +421,10 @@
 
   .swatch.run {
     background: rgb(var(--run-rgb));
+  }
+
+  .swatch.lrt {
+    background: rgb(var(--lrt-rgb));
   }
 
   .swatch.segment {
@@ -569,6 +573,7 @@
   }
 
   .total .label {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -576,7 +581,12 @@
 
   .final {
     padding-top: 0.3rem;
-    border-top: 1px dashed var(--border);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Slightly smaller so "Load Removed Time" and the time fit on one line. */
+  .total-time.lrt {
+    font-size: 1.25rem;
   }
 
   .total-time {

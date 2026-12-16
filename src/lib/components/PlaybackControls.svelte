@@ -67,7 +67,7 @@
     <input
       type="text"
       class="goto"
-      placeholder="HH:MM:SS;mmm"
+      placeholder="hh:mm:ss.mmm"
       bind:value={goToText}
       oninput={() => (goToInvalid = false)}
       class:invalid={goToInvalid}
